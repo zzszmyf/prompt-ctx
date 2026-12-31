@@ -22,7 +22,6 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
-      id-token: write
       actions: read # Required for Claude to read CI results on PRs
     steps:
       - name: Checkout repository
@@ -36,6 +35,13 @@ jobs:
         # once you are happy with it: `@main` follows the fork.
         uses: zzszmyf/claude-code-action@main
         with:
+          # GitHub side: use the workflow's built-in token instead of the
+          # official Claude GitHub App. `GITHUB_TOKEN` is provided by GitHub
+          # automatically (no secret to create) and is scoped to this job's
+          # `permissions:` block above. Passing github_token overrides the
+          # default App OIDC token exchange, so `id-token: write` is not needed.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
           # OpenCode Go subscription key (oc_sk_...) from a workspace subscribed
           # to Go: https://opencode.ai/console -> API keys.
           opencode_api_key: ${{ secrets.OPENCODE_GO_API_KEY }}
