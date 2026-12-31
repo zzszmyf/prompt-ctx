@@ -47,12 +47,13 @@ jobs:
           opencode_api_key: ${{ secrets.OPENCODE_GO_API_KEY }}
 
           # Optional: model selection. Defaults: opus glm-5.3, sonnet
-          # kimi-k3.1-pro (the starting model), haiku hy4-flash (background tasks).
+          # kimi-k3.1-pro, haiku hy4-flash (background tasks).
           # opencode_model: deepseek-v4.1-flash
 
-          # Optional: CLI arguments
-          # claude_args: |
-          #   --model kimi-k3.1-pro
-          #   --permission-mode auto
-          #   --max-turns 20
-          #   --allowedTools "Bash(uv run:*),Bash(uv sync:*),Bash(git diff:*)"
+          # Web search / fetch / OCR via DeepSeek Tools MCP server
+          # (installed on the tencent-us runner; reads DEEPSEEK_API_KEY from
+          # its repo's .env). The action denies built-in WebSearch/WebFetch, so
+          # these MCP tools provide the search capability.
+          claude_args: |
+            --allowedTools "mcp__deepseek-tools__*"
+            --mcp-config '{"mcpServers":{"deepseek-tools":{"command":"/home/ubuntu/tools/node/bin/node","args":["/home/ubuntu/tools/claude-deepseek-tools-proxy/src/mcp.mjs"]}}}'
