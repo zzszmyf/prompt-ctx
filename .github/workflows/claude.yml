@@ -45,10 +45,13 @@ jobs:
           # OpenCode Go subscription key (oc_sk_...) from a workspace subscribed
           # to Go: https://opencode.ai/console -> API keys.
           opencode_api_key: ${{ secrets.OPENCODE_GO_API_KEY }}
+          # Use DeepSeek V4.1 Flash for every model alias (Go subscription).
+          opencode_model: deepseek-v4.1-flash
 
-          # Optional: model selection. Defaults: opus glm-5.3, sonnet
-          # kimi-k3.1-pro, haiku hy4-flash (background tasks).
-          # opencode_model: glm-5.3
+          # Optional: override per-alias models if needed
+          # opencode_opus_model: deepseek-v4.1-flash
+          # opencode_sonnet_model: deepseek-v4.1-flash
+          # opencode_haiku_model: deepseek-v4.1-flash
 
           # Web search / fetch / OCR via DeepSeek Tools MCP server
           # (installed on the tencent-us runner; reads DEEPSEEK_API_KEY from
