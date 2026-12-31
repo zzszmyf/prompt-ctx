@@ -48,7 +48,7 @@ jobs:
 
           # Optional: model selection. Defaults: opus glm-5.3, sonnet
           # kimi-k3.1-pro, haiku hy4-flash (background tasks).
-          # opencode_model: deepseek-v4.1-flash
+          # opencode_model: glm-5.3
 
           # Web search / fetch / OCR via DeepSeek Tools MCP server
           # (installed on the tencent-us runner; reads DEEPSEEK_API_KEY from
